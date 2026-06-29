@@ -477,6 +477,16 @@ class AndroidGradleBuilder implements AndroidBuilder {
       return;
     }
 
+    assert(
+      globals.platform.environment['NIX_AAPT2_BINARY_PATH']!.isNotEmpty,
+      'The environment variable NIX_AAPT2_BINARY_PATH is unset!',
+    );
+
+    // Force Gradle to use a custom `aapt2` binary, instead of letting it build its own.
+    options.add(
+      '-Pandroid.aapt2FromMavenOverride=${globals.platform.environment['NIX_AAPT2_BINARY_PATH']}',
+    );
+
     // Assembly work starts here.
     final BuildInfo buildInfo = androidBuildInfo.buildInfo;
     final String assembleTask = isBuildingBundle
